@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Matheus Duarte</title>
+<meta name="claude:search" content="Portfólio escuro e animado de Matheus Duarte, estudante de Ciência da Computação que trabalha com análise de dados e desenvolvimento full-stack. Tem efeitos de rolagem, texto digitado, contadores, linha do tempo e cartões de projetos com brilho que segue o mouse. Fundo preto com destaque em azul e ciano, com troca de idioma entre português e inglês e tema claro ou escuro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 46V18h6l10 14 10-14h6v28h-6V28L32 42 22 28v18z' fill='%23060608'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060608;--panel:#0e0e13;--line:#1f1f29;--ink:#f3f3f7;--muted:#8d8da1;--soft:rgba(255,255,255,.03);--hdr:rgba(6,6,8,.6);--tag:#c4c4d4;--bigp:#c9c9dc;--hov:#34344a;--onp:#050508;
+  --a:#3b82f6;--b:#2563eb;--c:#22d3ee;
+  --grad:linear-gradient(110deg,var(--c),var(--a) 45%,var(--b));
+  --display:"Sora","Trebuchet MS",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:6px}
+::selection{background:var(--b);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1.2rem,5vw,2.5rem);position:relative;z-index:2}
+
+:root[data-theme="light"]{--bg:#f5f6fa;--panel:#ffffff;--line:#dfe3ee;--ink:#0b1020;--muted:#55607b;--a:#2563eb;--b:#1d4ed8;--c:#0891b2;--soft:rgba(10,20,50,.04);--hdr:rgba(245,246,250,.75);--tag:#3b4562;--bigp:#2b3550;--hov:#b3bcd2;--onp:#ffffff;color-scheme:light}
+/* fundo */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(circle at var(--mx,50%) var(--my,30%),#000,transparent 60%);mask-image:radial-gradient(circle at var(--mx,50%) var(--my,30%),#000,transparent 60%)}
+.orb{position:absolute;border-radius:50%;filter:blur(110px);opacity:.38;animation:float 18s ease-in-out infinite alternate}
+.o1{width:480px;height:480px;background:var(--a);top:-120px;left:-100px}
+.o2{width:420px;height:420px;background:var(--b);top:35%;right:-140px;animation-delay:-6s}
+.o3{width:360px;height:360px;background:var(--c);bottom:-120px;left:30%;opacity:.22;animation-delay:-11s}
+@keyframes float{to{transform:translate(60px,80px) scale(1.15)}}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(91,124,255,.16),transparent 65%);left:0;top:0;transform:translate(calc(var(--cx,50vw) - 260px),calc(var(--cy,30vh) - 260px))}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:50}
+
+/* nav */
+header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;background:var(--hdr);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{max-width:none;padding:0 clamp(1rem,2.5vw,2rem);display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font:700 1rem var(--display);text-decoration:none;letter-spacing:-.02em}
+.logo i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:1.7rem;font:500 1.02rem var(--display)}
+nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover,nav a.on{color:var(--ink)}
+@media(max-width:860px){nav{display:none}}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px clamp(1.2rem,5vw,2.5rem) 70px}
+.pill{display:inline-flex;align-items:center;gap:.55rem;font-size:.85rem;color:var(--muted);border:1px solid var(--line);background:var(--soft);padding:.4rem .9rem;border-radius:999px;width:max-content;max-width:100%;margin-bottom:1.6rem}
+.pill b{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(52,211,153,0)}}
+h1{font:700 clamp(2.6rem,8.4vw,6rem)/.92 var(--display);letter-spacing:-.045em;margin:0 0 1.4rem}
+h1 .g{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:200% 0}}
+.type{font:500 clamp(1.15rem,2.8vw,1.7rem) var(--display);color:var(--muted);min-height:2.2rem;margin:0 0 1.2rem}
+.type span{color:var(--ink)}
+.type::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--c);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:52ch;color:var(--muted);margin:0 0 2.2rem}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+.btn{position:relative;display:inline-block;padding:.9rem 1.6rem;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel);transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);border-color:var(--hov)}
+.btn.p{background:var(--grad);border:0;color:var(--onp);box-shadow:0 8px 30px -8px rgba(91,124,255,.6)}
+.btn.p:hover{box-shadow:0 12px 40px -6px rgba(34,211,238,.55)}
+.scroll{position:absolute;bottom:26px;left:50%;margin-left:-11px;width:22px;height:36px;border:2px solid var(--muted);border-radius:12px;opacity:.6}
+.scroll::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:3px;background:var(--ink);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+@media(max-height:620px){.scroll{display:none}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--soft);overflow:hidden;position:relative;z-index:2;padding:1.1rem 0}
+.mtrack{display:flex;gap:3rem;width:max-content;animation:mq 32s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mtrack span{font:500 1.35rem var(--display);color:var(--muted);white-space:nowrap}
+.mtrack span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--grad);margin-right:3rem;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* secoes */
+section{padding:clamp(3.5rem,7vw,5.5rem) 0;position:relative;z-index:2}
+.k{font:600 1.05rem var(--display);color:var(--c);margin:0 0 .8rem;letter-spacing:.01em}
+h2{font:700 clamp(1.8rem,4.2vw,2.9rem)/1.1 var(--display);letter-spacing:-.03em;margin:0 0 2.3rem;max-width:20ch}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(2rem,6vw,4.5rem);align-items:start}
+.about p{color:var(--muted);margin:0 0 1.1rem}
+.about p b{color:var(--ink);font-weight:500}
+.stats{display:grid;gap:1rem}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:1.3rem 1.5rem}
+.stat strong{display:block;font:700 2.2rem/1 var(--display);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.92rem}
+@media(max-width:780px){.about{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{position:relative;padding-left:2.2rem}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:5px;top:6px;width:2px;height:0;background:var(--grad);box-shadow:0 0 14px var(--a)}
+.job{position:relative;margin-bottom:2.8rem}
+.job::before{content:"";position:absolute;left:-2.2rem;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--a);transition:.4s}
+.job.in::before{background:var(--c);border-color:var(--c);box-shadow:0 0 0 6px rgba(34,211,238,.15)}
+.job .when{font-size:.85rem;color:var(--c);font-family:var(--display);font-weight:500}
+.job h3{font:700 1.25rem var(--display);margin:.2rem 0 0;letter-spacing:-.02em}
+.job .org{color:var(--muted);margin:0 0 .8rem}
+.job ul{margin:0;padding-left:1.1rem;color:var(--muted);max-width:66ch}
+.job li{margin-bottom:.3rem}.job li::marker{color:var(--b)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:1.1rem}
+.card{position:relative;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:1.6rem;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s,transform .15s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),rgba(91,124,255,.18),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--hov)}.card:hover::before{opacity:1}
+.card h3{font:700 1.15rem var(--display);margin:0 0 .5rem;letter-spacing:-.02em}
+.card p{margin:0 0 1.1rem;color:var(--muted);font-size:.96rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags span{font-size:.8rem;padding:.2rem .65rem;border-radius:999px;border:1px solid var(--line);color:var(--tag);background:var(--soft)}
+.card.big{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:space-between;align-items:center;background:linear-gradient(120deg,rgba(91,124,255,.14),rgba(34,211,238,.1));border-color:var(--line)}
+.card.big p{margin:0;flex:1 1 300px;color:var(--bigp)}
+
+/* contato */
+.contact{text-align:center}
+.contact h2{margin-inline:auto;max-width:14ch}
+.mail{display:inline-block;font:700 clamp(1.15rem,3.8vw,2.2rem) var(--display);letter-spacing:-.03em;text-decoration:none;word-break:break-all;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;transition:background-position .5s}
+.mail:hover{background-position:100% 0}
+.contact .cta{justify-content:center;margin-top:2rem}
+footer{border-top:1px solid var(--line);padding:1.8rem 0 2.6rem;color:var(--muted);font-size:.85rem;position:relative;z-index:2;text-align:center}
+.ctl{display:flex;align-items:center;gap:.6rem}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft)}
+.seg button{font:600 .82rem var(--display);color:var(--muted);background:none;border:0;cursor:pointer;padding:.5rem .75rem;transition:color .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--grad);color:var(--onp)}
+.theme{border:1px solid var(--line);border-radius:10px;width:38px;height:34px;display:grid;place-items:center;background:var(--soft);color:var(--muted);cursor:pointer;padding:0;transition:color .2s}
+.theme:hover{color:var(--ink)}
+.theme svg{width:18px;height:18px}
+.theme .moon{display:none}
+:root[data-theme="light"] .theme .sun{display:none}
+:root[data-theme="light"] .theme .moon{display:block}
+:root[data-theme="light"] .orb{opacity:.16}
+@media(max-width:560px){.hero{padding-top:96px}.hero .cta{flex-direction:column;align-items:stretch}.hero .cta .btn{text-align:center}.pill{font-size:.8rem}.job li,.about p{font-size:1rem}}
+.ico{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:transform .2s,border-color .2s,color .2s}
+.ico:hover{transform:translateY(-3px);border-color:var(--c);color:var(--c)}
+.ico svg{width:24px;height:24px;fill:currentColor}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="glow"></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#inicio">Matheus <i>Duarte</i></a>
+    <nav aria-label="Seções"><a href="#sobre">Sobre</a><a href="#experiencia">Experiência</a><a href="#skills">Skills</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
+    <div class="ctl"><div class="seg" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div><button type="button" class="theme" id="theme" aria-label="Alternar tema claro e escuro" title="Tema / Theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero" id="inicio">
+  <div class="pill rv"><b></b>Estagiário de dados no Grupo Energisa</div>
+  <h1 class="rv" style="--d:.1s">Matheus<br><span class="g">Duarte</span></h1>
+  <p class="type rv" style="--d:.2s" aria-live="off">Eu trabalho com <span id="typed"></span></p>
+  <p class="lead rv" style="--d:.3s">Estudante de Ciência da Computação. Transformo dados brutos em dashboards, automações e aplicações que ajudam o negócio a decidir melhor.</p>
+  <div class="cta rv" style="--d:.4s"><a class="btn p" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Entrar em contato</a><a class="btn" href="Curriculo_Matheus.pdf" download="Curriculo_Matheus.pdf">Baixar currículo</a></div>
+  <div class="scroll" aria-hidden="true"></div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mq"></div></div>
+
+<section id="sobre"><div class="wrap">
+  <p class="k rv">Sobre</p>
+  <h2 class="rv">Analítico por perfil, dev por formação.</h2>
+  <div class="about">
+    <div class="rv">
+      <p>Gosto de pegar uma base desorganizada e entregar algo que o time realmente usa: um <b>relatório claro</b>, um <b>indicador confiável</b> ou um <b>processo que roda sozinho</b>.</p>
+      <p>No dia a dia uso Power BI, SQL, Alteryx e Python para preparar dados, acompanhar KPIs e automatizar tarefas, incluindo automações com inteligência artificial. No desenvolvimento, estudo Java, Angular e React para construir soluções completas.</p>
+      <p>Antes de qualquer análise, valido a qualidade e a consistência dos dados. Gráfico bonito com número errado não ajuda ninguém.</p>
+    </div>
+    <div class="stats">
+      <div class="stat rv" style="--d:.1s"><strong data-n="3">0</strong><span>experiências em TI e dados</span></div>
+      <div class="stat rv" style="--d:.2s"><strong data-n="9">0</strong><span>unidades atendidas por fluxos automatizados</span></div>
+      <div class="stat rv" style="--d:.3s"><strong data-n="2027">0</strong><span>ano previsto de formatura</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="experiencia"><div class="wrap">
+  <p class="k rv">Experiência</p>
+  <h2 class="rv">Onde já coloquei a mão na massa.</h2>
+  <div class="tl" id="tl"><div class="fill" id="fill"></div>
+    <article class="job rv"><div class="when">Out 2026 até hoje</div><h3>Estagiário de Análise de Dados</h3><p class="org">Grupo Energisa</p>
+      <ul><li>Desenvolvo e mantenho dashboards e relatórios gerenciais em Power BI.</li><li>Crio automações com inteligência artificial para otimizar processos e ganhar eficiência.</li><li>Uso o Alteryx para preparar, transformar e automatizar fluxos de dados.</li><li>Apoio a análise de KPIs, identificando padrões e gerando insights.</li><li>Extraio e manipulo dados com SQL.</li></ul></article>
+    <article class="job rv"><div class="when">Mar 2026 a Jul 2026</div><h3>Estagiário de Análise de Dados</h3><p class="org">Fábrica de Software UBTech Office</p>
+      <ul><li>Conduzi projetos de análise e exploração de dados para diferentes áreas.</li><li>Criei dashboards e relatórios em Power BI para apoiar decisões.</li><li>Fiz consultas SQL para extração e análise de informações.</li><li>Validei a qualidade dos dados e corrigi inconsistências nas bases.</li></ul></article>
+    <article class="job rv"><div class="when">Set 2025 a Mar 2026</div><h3>Estagiário de Suporte Técnico</h3><p class="org">Nord Hotéis</p>
+      <ul><li>Atendi e resolvi chamados técnicos pelo GLPI.</li><li>Dei suporte a usuários, sistemas corporativos e equipamentos de TI.</li><li>Administrei usuários e permissões no Active Directory.</li></ul></article>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <p class="k rv">Skills</p>
+  <h2 class="rv">Ferramentas que uso.</h2>
+  <div class="cards">
+    <div class="card rv"><h3>BI e visualização</h3><p>Dashboards e indicadores para decisão.</p><div class="tags"><span>Power BI</span><span>DAX</span><span>Excel avançado</span></div></div>
+    <div class="card rv" style="--d:.08s"><h3>Dados</h3><p>Extração, tratamento e análise.</p><div class="tags"><span>SQL</span><span>MySQL</span><span>Python</span><span>Pandas</span><span>NumPy</span></div></div>
+    <div class="card rv" style="--d:.16s"><h3>Automação</h3><p>Processos que rodam sem ninguém clicar.</p><div class="tags"><span>Alteryx</span><span>Power Automate</span><span>Office Scripts</span><span>IA aplicada</span></div></div>
+    <div class="card rv" style="--d:.24s"><h3>Desenvolvimento</h3><p>Aplicações full-stack.</p><div class="tags"><span>Java</span><span>Angular</span><span>React</span><span>C</span></div></div>
+  </div>
+</div></section>
+
+<section id="projetos"><div class="wrap">
+  <p class="k rv">Projetos</p>
+  <h2 class="rv">Projetos e automações.</h2>
+  <div class="cards">
+    <article class="card rv"><h3>MobiConnect</h3><p>Dashboard de entregas em Power BI, meu primeiro projeto de BI do zero, da modelagem dos dados à visualização.</p><div class="tags"><span>Power BI</span><span>DAX</span></div></article>
+    <article class="card rv" style="--d:.08s"><h3>Monitoramento de bases</h3><p>Fluxos que conferem se arquivos foram atualizados no horário e avisam a equipe no Teams quando algo atrasa.</p><div class="tags"><span>Power Automate</span><span>Teams</span><span>SharePoint</span></div></article>
+    <article class="card rv" style="--d:.16s"><h3>Robô de cancelamentos</h3><p>Automação em Python que executa cancelamentos de contratos em lote, com interface gráfica para o time operar sem código.</p><div class="tags"><span>Python</span><span>tkinter</span></div></article>
+    <article class="card rv"><h3>Gerador de consultas SQL</h3><p>Executável que gera as consultas de cada unidade a partir de um modelo único, aplicando as regras de substituição.</p><div class="tags"><span>Python</span><span>SQL</span></div></article>
+    <article class="card rv" style="--d:.08s"><h3>Fluxos no Alteryx</h3><p>Fluxos de faturamento e auditoria de saídas com alerta pós-execução, para garantir confiança nos números.</p><div class="tags"><span>Alteryx</span><span>Excel</span></div></article>
+    <article class="card big rv"><p><b>Mais código no GitHub.</b> Repositórios de estudo e projetos em Java, Angular, React e C.</p><a class="btn" href="https://github.com/matheussdrt?tab=repositories" target="_blank" rel="noopener">Abrir GitHub</a></article>
+  </div>
+</div></section>
+
+<section id="contato" class="contact"><div class="wrap">
+  <p class="k rv">Contato</p>
+  <h2 class="rv">Vamos conversar sobre dados?</h2>
+  <a class="mail rv" href="mailto:matheusduartejp050@gmail.com">matheusduartejp050@gmail.com</a>
+  <div class="cta rv"><a class="btn p" href="mailto:matheusduartejp050@gmail.com">Enviar e-mail</a><a class="ico" href="https://www.linkedin.com/in/matheus-duarte-/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a class="ico" href="https://github.com/matheussdrt" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.921.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></div>
+</div></section>
+</main>
+<footer>© 2026 Matheus Duarte. Todos os direitos reservados.</footer>
+
+<script>
+(function(){
+  var root=document.documentElement,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  // marquee
+  var tools=["Power BI","SQL","Python","Alteryx","DAX","Power Automate","Pandas","Java","Angular","React","Excel","MySQL"];
+  var h=tools.map(function(t){return "<span>"+t+"</span>"}).join("");
+  document.getElementById("mq").innerHTML=h+h;
+  // revelar na rolagem
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);var s=e.target.querySelector("[data-n]");if(s)count(s);if(e.target.matches("[data-n]"))count(e.target)}})},{threshold:.15});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+  // contadores
+  function count(el){if(el.dataset.done)return;el.dataset.done=1;var n=+el.dataset.n;if(reduce){el.textContent=n;return}var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+  // texto digitado
+  var WORDS={pt:["dashboards em Power BI","fluxos de dados no Alteryx","consultas SQL","automações com IA","aplicações full-stack"],en:["Power BI dashboards","Alteryx data workflows","SQL queries","AI automations","full-stack applications"]},words=WORDS.pt,el=document.getElementById("typed"),wi=0,ci=0,del=false;
+  function tick(){var w=words[wi];if(reduce){el.textContent=w;return}
+    el.textContent=w.slice(0,ci);
+    if(!del&&ci===w.length){del=true;return setTimeout(tick,1600)}
+    if(del&&ci===0){del=false;wi=(wi+1)%words.length}
+    ci+=del?-1:1;setTimeout(tick,del?28:65)}
+  tick();
+  // mouse: brilho e grade
+  addEventListener("pointermove",function(e){root.style.setProperty("--cx",e.clientX+"px");root.style.setProperty("--cy",e.clientY+"px");root.style.setProperty("--mx",e.clientX+"px");root.style.setProperty("--my",e.clientY+"px")},{passive:true});
+  // cartoes: spotlight + inclinacao
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty("--x",x+"px");c.style.setProperty("--y",y+"px");
+      if(!reduce&&!c.classList.contains("big")){c.style.transform="perspective(800px) rotateX("+((y/r.height-.5)*-5)+"deg) rotateY("+((x/r.width-.5)*5)+"deg)"}});
+    c.addEventListener("pointerleave",function(){c.style.transform=""});
+  });
+  // progresso, linha do tempo, menu ativo
+  var prog=document.getElementById("prog"),tl=document.getElementById("tl"),fill=document.getElementById("fill"),links=[].slice.call(document.querySelectorAll("nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
+  function onScroll(){
+    var d=root.scrollHeight-innerHeight;prog.style.transform="scaleX("+(d>0?scrollY/d:0)+")";
+    var r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height));fill.style.height=(p*(r.height-12))+"px";
+    var cur=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+    links.forEach(function(a,i){a.classList.toggle("on",i===cur)});
+  }
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  // idioma e tema
+  var EN={"Sobre":"About","Experiência":"Experience","Projetos":"Projects","Contato":"Contact","Estagiário de dados no Grupo Energisa":"Data intern at Grupo Energisa","Eu trabalho com":"I work with","Estudante de Ciência da Computação. Transformo dados brutos em dashboards, automações e aplicações que ajudam o negócio a decidir melhor.":"Computer Science student. I turn raw data into dashboards, automations and applications that help the business make better decisions.","Ver projetos":"View projects","Entrar em contato":"Get in touch","Analítico por perfil, dev por formação.":"Analytical by nature, developer by training.","Gosto de pegar uma base desorganizada e entregar algo que o time realmente usa: um":"I like taking a messy dataset and delivering something the team really uses: a","relatório claro":"clear report",", um":", a","indicador confiável":"reliable metric","ou um":"or a","processo que roda sozinho":"process that runs on its own","No dia a dia uso Power BI, SQL, Alteryx e Python para preparar dados, acompanhar KPIs e automatizar tarefas, incluindo automações com inteligência artificial. No desenvolvimento, estudo Java, Angular e React para construir soluções completas.":"Day to day I use Power BI, SQL, Alteryx and Python to prepare data, track KPIs and automate tasks, including automations with artificial intelligence. On the development side, I study Java, Angular and React to build complete solutions.","Antes de qualquer análise, valido a qualidade e a consistência dos dados. Gráfico bonito com número errado não ajuda ninguém.":"Before any analysis, I validate data quality and consistency. A beautiful chart with the wrong number helps no one.","experiências em TI e dados":"IT and data roles","unidades atendidas por fluxos automatizados":"units served by automated workflows","ano previsto de formatura":"expected graduation year","Onde já coloquei a mão na massa.":"Where I’ve already got my hands dirty.","Out 2026 até hoje":"Oct 2026 – present","Estagiário de Análise de Dados":"Data Analysis Intern","Desenvolvo e mantenho dashboards e relatórios gerenciais em Power BI.":"I build and maintain management dashboards and reports in Power BI.","Crio automações com inteligência artificial para otimizar processos e ganhar eficiência.":"I create automations with artificial intelligence to optimize processes and improve efficiency.","Uso o Alteryx para preparar, transformar e automatizar fluxos de dados.":"I use Alteryx to prepare, transform and automate data workflows.","Apoio a análise de KPIs, identificando padrões e gerando insights.":"I support KPI analysis, identifying patterns and generating insights.","Extraio e manipulo dados com SQL.":"I extract and manipulate data with SQL.","Mar 2026 a Jul 2026":"Mar 2026 – Jul 2026","Conduzi projetos de análise e exploração de dados para diferentes áreas.":"I led data analysis and exploration projects for different business areas.","Criei dashboards e relatórios em Power BI para apoiar decisões.":"I built Power BI dashboards and reports to support decisions.","Fiz consultas SQL para extração e análise de informações.":"I wrote SQL queries to extract and analyze information.","Validei a qualidade dos dados e corrigi inconsistências nas bases.":"I validated data quality and fixed inconsistencies in the datasets.","Set 2025 a Mar 2026":"Sep 2025 – Mar 2026","Estagiário de Suporte Técnico":"Technical Support Intern","Atendi e resolvi chamados técnicos pelo GLPI.":"I handled and resolved technical tickets in GLPI.","Dei suporte a usuários, sistemas corporativos e equipamentos de TI.":"I supported users, corporate systems and IT equipment.","Administrei usuários e permissões no Active Directory.":"I managed users and permissions in Active Directory.","Ferramentas que uso.":"Tools I use.","BI e visualização":"BI and visualization","Dashboards e indicadores para decisão.":"Dashboards and indicators for decision-making.","Excel avançado":"Advanced Excel","Dados":"Data","Extração, tratamento e análise.":"Extraction, cleaning and analysis.","Automação":"Automation","Processos que rodam sem ninguém clicar.":"Processes that run without anyone clicking.","IA aplicada":"Applied AI","Desenvolvimento":"Development","Aplicações full-stack.":"Full-stack applications.","Projetos e automações.":"Projects and automations.","Dashboard de entregas em Power BI, meu primeiro projeto de BI do zero, da modelagem dos dados à visualização.":"Delivery dashboard in Power BI, my first BI project built from scratch, from data modeling to visualization.","Monitoramento de bases":"Data source monitoring","Fluxos que conferem se arquivos foram atualizados no horário e avisam a equipe no Teams quando algo atrasa.":"Flows that check whether files were updated on time and alert the team on Teams when something is late.","Robô de cancelamentos":"Cancellation bot","Automação em Python que executa cancelamentos de contratos em lote, com interface gráfica para o time operar sem código.":"Python automation that runs contract cancellations in batches, with a graphical interface so the team can operate it without code.","Gerador de consultas SQL":"SQL query generator","Executável que gera as consultas de cada unidade a partir de um modelo único, aplicando as regras de substituição.":"Executable that generates each unit’s queries from a single template, applying the substitution rules.","Fluxos no Alteryx":"Alteryx workflows","Fluxos de faturamento e auditoria de saídas com alerta pós-execução, para garantir confiança nos números.":"Billing and output-audit workflows with post-run alerts, to make sure the numbers can be trusted.","Mais código no GitHub.":"More code on GitHub.","Repositórios de estudo e projetos em Java, Angular, React e C.":"Study repositories and projects in Java, Angular, React and C.","Abrir GitHub":"Open GitHub","Vamos conversar sobre dados?":"Let’s talk about data?","Baixar currículo":"Download CV","Enviar e-mail":"Send email","© 2026 Matheus Duarte. Todos os direitos reservados.":"© 2026 Matheus Duarte. All rights reserved."};
+  var nodes=[],tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),tn;
+  while(tn=tw.nextNode()){var tt=tn.nodeValue.trim();if(tt&&EN[tt]!==undefined&&tn.parentNode.nodeName!=="SCRIPT")nodes.push({n:tn,pt:tn.nodeValue})}
+  var segs=[].slice.call(document.querySelectorAll(".seg button")),T0=document.title;
+  function setLang(l){nodes.forEach(function(o){var t=o.pt.trim();o.n.nodeValue=l==="en"?o.pt.replace(t,EN[t]):o.pt});
+    root.lang=l==="en"?"en":"pt-BR";document.title=T0;
+    segs.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});
+    words=WORDS[l];wi=0;ci=0;del=false;if(reduce)tick();
+    try{localStorage.setItem("md-lang",l)}catch(e){}}
+  segs.forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
+  document.getElementById("theme").addEventListener("click",function(){var t=root.getAttribute("data-theme")==="light"?"dark":"light";root.setAttribute("data-theme",t);try{localStorage.setItem("md-theme",t)}catch(e){}});
+  try{var sl=localStorage.getItem("md-lang"),st=localStorage.getItem("md-theme");if(st==="light"||st==="dark")root.setAttribute("data-theme",st);if(sl==="en")setLang("en")}catch(e){}
+})();
+</script>
+</body>
+</html>
